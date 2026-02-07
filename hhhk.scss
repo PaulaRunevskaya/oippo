@@ -1,0 +1,71 @@
+// Цветовые переменные
+$primary-color: #ffcc00;
+$secondary-color: #ffffff;
+$background-color: #fafafa;
+
+// Размеры шрифтов
+$font-size-base: 16px;
+
+// Ширина контейнеров
+$container-max-width: 1200px;
+
+// Отступы
+$spacing-sm: 1rem;
+$spacing-md: 2rem;
+$spacing-lg: 3rem;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: $background-color;
+    color: $secondary-color;
+}
+
+.site-header,
+.left-section,
+.right-category,
+.site-footer {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: $font-size-base * 1.5;
+}
+
+.site-header { background-color: darken($primary-color, 10%); }
+.left-section { background-color: lighten($primary-color, 10%); }
+.right-category { background-color: lighten($primary-color, 20%); }
+.site-footer { background-color: darken($primary-color, 20%); }
+
+.container {
+    max-width: $container-max-width;
+    width: 100%;
+    margin: auto;
+    padding-left: $spacing-md;
+    padding-right: $spacing-md;
+}
+
+.site-content {
+    display: grid;
+    gap: $spacing-md;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+// Mobile First Media Queries
+@media screen and (min-width: 768px) {
+    .site-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .site-content {
+        grid-template-columns: 2fr 1fr;
+    }
+}
